@@ -15,13 +15,14 @@ FONT='<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="prec
 bars=''.join(f'<rect x="{60+i*17}" y="{250-h/2}" width="9" height="{h}" rx="4.5"/>' for i,h in enumerate([30,54,92,140,88,46,70,120,176,214,150,96,58,40,84,132,190,232,168,110,64,38,72,118,160,204,148,90,52,76,124,170,112,66,44,80,108,62,34,20]))
 ART={
 'opencouncil':f'''<svg viewBox="0 0 800 500" role="img" aria-label="Three circles, Claude, Gemini and Grok, overlapping above the verdicts go, no-go and conditional"><rect width="800" height="500" fill="#22241e"/><g fill-opacity=".92" style="mix-blend-mode:normal"><circle cx="265" cy="185" r="135" fill="#ecede5"/><circle cx="400" cy="185" r="135" fill="#ffb73d" fill-opacity=".9"/><circle cx="535" cy="185" r="135" fill="#8f947f" fill-opacity=".85"/></g><g font-family="Inter,Arial,sans-serif" font-weight="600" font-size="34" letter-spacing="-1.4" text-anchor="middle"><g fill="#22241e"><text x="205" y="196">Claude</text><text x="400" y="196">Gemini</text><text x="597" y="196">Grok</text></g><g fill="#ecede5"><text x="165" y="425">go</text><text x="340" y="425">no-go</text><text x="585" y="425">conditional</text></g></g><path d="M130 372H670" stroke="#8f947f" stroke-width="2"/></svg>''',
+'nars-jarvis':'''<svg viewBox="0 0 800 500" role="img" aria-label="Two linked circles: a language model that talks and a reasoner that remembers"><rect width="800" height="500" fill="#e7683a"/><circle cx="285" cy="205" r="140" fill="#ecede5"/><path d="M215 175H345M215 207H355M215 239H305" stroke="#22241e" stroke-width="7" stroke-linecap="round"/><circle cx="515" cy="205" r="140" fill="none" stroke="#22241e" stroke-width="3"/><g fill="#22241e"><circle cx="515" cy="205" r="9"/><circle cx="455" cy="150" r="7"/><circle cx="580" cy="160" r="7"/><circle cx="565" cy="270" r="7"/><circle cx="470" cy="275" r="7"/></g><path d="M515 205L455 150M515 205L580 160M515 205L565 270M515 205L470 275M455 150L580 160M470 275L565 270" fill="none" stroke="#22241e" stroke-width="2.4"/><g font-family="Inter,Arial,sans-serif" font-weight="600" font-size="34" letter-spacing="-1.4" text-anchor="middle" fill="#22241e"><text x="285" y="425">talks</text><text x="515" y="425">remembers</text></g></svg>''',
 'musickong':f'''<svg viewBox="0 0 800 500" role="img" aria-label="MusicKong"><rect width="800" height="500" fill="#cfe0f4"/><g fill="#f08a1c">{bars}</g><text x="56" y="452" font-family="Inter,Arial,sans-serif" font-weight="600" font-size="66" letter-spacing="-4" fill="#173a6b">MusicKong</text></svg>''',
 }
 COURT='''<svg class="court" viewBox="0 0 330 200" role="img" aria-label="A tennis court from above with a ball in play"><rect width="330" height="200" fill="#2f5fa8"/><g fill="none" stroke="#f7f8ee" stroke-width="1.8"><path d="M34 30v140h262V30zM34 47h262M34 153h262M104 47v106M226 47v106M104 100h122M34 100h6M296 100h-6"/></g><path d="M165 18v164" stroke="#22241e" stroke-width="2.4"/><path d="M46 138Q150 108 248 66" fill="none" stroke="#e2ff24" stroke-width="1.8" stroke-dasharray="1 7" stroke-linecap="round"/><circle cx="250" cy="65" r="6.5" fill="#e2ff24"/></svg>'''
 SEO={'home':'Ashkan Goshtasb','about':'About Me | Ashkan Goshtasb','blog':'Blog | Ashkan Goshtasb','contact-me':'Contact Me | Ashkan Goshtasb'}
 
 def art(i,attr=''):
-    return ART.get(i) or f'<img src="{{{{img:{i}.jpg}}}}" alt="{dict(vooj="VOOJ logo in gold on black",anie="The ANIE home page",biditbot="The BidItBot home page")[i]}" width="1200" height="750"{attr}>'
+    return ART.get(i) or f'<img src="{{{{img:{i}.jpg}}}}" alt="{({"omniglass":"The OmniGlass logo, a glowing blue hexagon around a command prompt","eagle-eye":"The Project Eagle Eye demo, with simulated people on a floor plan"}|dict(vooj="VOOJ logo in gold on black",anie="The ANIE home page",biditbot="The BidItBot home page"))[i]}" width="1200" height="750"{attr}>'
 def project(p,preview):
     links='';i=p['id']
     if p.get('story'): links+=f'<a class="go" href="[[{i}]]">Read the story</a>'
@@ -30,8 +31,10 @@ def project(p,preview):
         panel=(f'<a class="panel" href="{url}" aria-label="Watch the {t}">{art(i)}{label}</a>' if preview else
                f'<button class="panel" type="button" data-video="{emb}" data-title="{t}" aria-label="Play the {t}">{art(i)}{label}</button>')
         links+=f'<a class="plain" href="{url}">Watch on {"Vimeo" if "vimeo" in url else "YouTube"}</a>'
-    else:
+    elif p.get('story'):
         panel=f'<a class="panel" href="[[{i}]]" aria-label="Read the story of {p["name"]}">{art(i)}</a>'
+    else:
+        t,u=p['links'][0];panel=f'<a class="panel" href="{u}" aria-label="{p["name"]} on GitHub">{art(i)}</a>'
     for t,u in p.get('links',[]): links+=f'<a class="plain" href="{u}">{t}</a>'
     return f'<details name="projects"><summary><b>{p["name"]}</b><span class="label">{p["kind"]}</span></summary><div class="open">{panel}<div><p>{p["text"]}</p><div class="links">{links}</div></div></div></details>'
 rows=lambda:''.join(f'<a class="row" href="[[{p["id"]}]]"><span class="label">{p["date"]}</span><h3>{p["title"]}</h3><p>{p["deck"]}</p></a>' for p in POSTS)

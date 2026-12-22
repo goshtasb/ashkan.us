@@ -31,7 +31,7 @@ const mark=$('#mark');
   if(scrollY<140&&hero()){faint(false);go(hx,hy-scrollY)}else{faint(true);go(-size()*.2+(Math.sin(scrollY/520+1.2)+1)/2*w,innerHeight*.5)}},{passive:true});
  else{
   addEventListener('pointermove',e=>{if(!e.clientX&&!e.clientY)return;const t=e.target;
-   faint(!t.closest('.hero,details,.bandhead,.panel,h1')||!!t.closest('.intro,.open>div'));
+   faint(!t.closest('.hero,details,.bandhead,.panel,h1')||!!t.closest('.intro,.open'));
    go(e.clientX-size()/2,e.clientY-size()/2)},{passive:true});
   addEventListener('scroll',()=>{if(!hero()||scrollY>innerHeight*.5&&!document.querySelector('details:hover'))faint(true)},{passive:true})}
 }

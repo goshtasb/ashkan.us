@@ -11,6 +11,8 @@ css=(R/'style.css').read_text();js=(R/'site.js').read_text();router=(R/'router.j
 def logo(n):   # the AG logo, redrawn as a vector from the picture on the current site
     return f'<svg viewBox="84 94 425 404" aria-hidden="true"><defs><linearGradient id="ag{n}" gradientUnits="userSpaceOnUse" x1="244.5" y1="106.4" x2="357.6" y2="520.5"><stop stop-color="#feba3f"/><stop offset=".2" stop-color="#fd9c3f"/><stop offset=".4" stop-color="#fe7a3f"/><stop offset=".6" stop-color="#f25633"/><stop offset=".8" stop-color="#e53229"/><stop offset="1" stop-color="#d60f1c"/></linearGradient></defs><path fill="url(#ag{n})" fill-rule="evenodd" d="{AG}"/></svg>'
 AG=(R/'logo.path').read_text()
+import hashlib
+VER=hashlib.sha256((R/'style.css').read_bytes()+(R/'site.js').read_bytes()).hexdigest()[:8]   # makes browsers load new styles right away
 FONT='<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">'
 bars=''.join(f'<rect x="{60+i*17}" y="{250-h/2}" width="9" height="{h}" rx="4.5"/>' for i,h in enumerate([30,54,92,140,88,46,70,120,176,214,150,96,58,40,84,132,190,232,168,110,64,38,72,118,160,204,148,90,52,76,124,170,112,66,44,80,108,62,34,20]))
 ART={
@@ -90,8 +92,8 @@ for k,main in pages(False).items():
     (d/'index.html').write_text(f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{SEO[k]}</title>
 <meta name="description" content="{desc[k]}"><link rel="canonical" href="{url}"><meta property="og:title" content="{SEO[k]}"><meta property="og:description" content="{desc[k]}"><meta property="og:url" content="{url}"><meta name="theme-color" content="#ecede5">
-<link rel="icon" href="{ICON}">{FONT}<link rel="stylesheet" href="{up}assets/style.css"></head>
-<body>{h}<script src="{up}assets/site.js"></script></body></html>''')
+<link rel="icon" href="{ICON}">{FONT}<link rel="stylesheet" href="{up}assets/style.css?v={VER}"></head>
+<body>{h}<script src="{up}assets/site.js?v={VER}"></script></body></html>''')
 (S/'.nojekyll').touch()
 (S/'CNAME').write_text('ashkan.us')
 (S/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>https://ashkan.us/{"" if k=="home" else k+"/"}</loc></url>' for k in SEO)+'</urlset>')

@@ -91,6 +91,7 @@ for k,main in pages(False).items():
 <link rel="icon" href="{ICON}">{FONT}<link rel="stylesheet" href="{up}assets/style.css"></head>
 <body>{h}<script src="{up}assets/site.js"></script></body></html>''')
 (S/'.nojekyll').touch()
+(S/'CNAME').write_text('ashkan.us')
 (S/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>https://ashkan.us/{"" if k=="home" else k+"/"}</loc></url>' for k in SEO)+'</urlset>')
 
 # --- one-file preview

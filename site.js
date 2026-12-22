@@ -41,12 +41,4 @@ document.addEventListener('click',e=>{const p=e.target.closest('[data-video]');i
  const f=document.createElement('iframe');f.src=p.dataset.video;f.title=p.dataset.title;f.allow='autoplay; fullscreen; picture-in-picture';f.allowFullscreen=true;
  const d=document.createElement('div');d.className='panel';d.append(f);p.replaceWith(d)});
 
-/* contact form */
-document.querySelectorAll('form').forEach(form=>form.addEventListener('submit',async e=>{
- e.preventDefault();const out=$('#sent',form.parentNode),url=form.dataset.endpoint;
- if(!url){out.textContent=form.dataset.off;return}
- out.textContent='Sending…';
- try{const r=await fetch(url,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});if(!r.ok)throw 0;form.reset();out.textContent='Sent. I will do my best to get back to you soon.'}
- catch{out.textContent='That did not go through. Please try again, or find me on LinkedIn or X.'}
-}));
 }

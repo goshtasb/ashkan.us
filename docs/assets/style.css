@@ -75,15 +75,11 @@ a.row:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-unde
 .contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:36px clamp(32px,7vw,120px)}
 .contact h2+p,.contact .ask{font-weight:500;font-size:clamp(28px,2.6vw,38px);line-height:1.1;letter-spacing:-.045em;margin:18px 0 16px}
 .contact p.label{margin-top:22px}
-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px 28px}
-form .full{grid-column:1/-1}
-form label{display:block;font:400 13px/1.4 var(--mono);color:var(--mute)}
-input,textarea{display:block;width:100%;font:400 18px/1.4 var(--sans);color:inherit;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 0;margin-top:4px;min-height:46px}
-textarea{min-height:128px;resize:vertical}
-input:focus,textarea:focus{outline:0;border-color:var(--ink);box-shadow:0 1px 0 var(--ink)}
-input:hover,textarea:hover{border-color:var(--mute)}
-#sent{font-size:16px;margin-top:12px;min-height:1.5em}
-.hp{position:absolute;left:-9999px}
+.write{align-self:center;min-width:0}
+.address{display:block;width:fit-content;max-width:100%;font-weight:500;font-size:clamp(27px,4.1vw,58px);line-height:1.1;letter-spacing:-.05em;color:inherit;text-decoration:none;overflow-wrap:anywhere}
+.address:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.14em}
+.button{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;margin-top:26px;background:var(--ink);color:var(--bg);font-weight:500;font-size:16px;text-decoration:none;transition:background .2s,color .2s}
+.button:hover{background:#ffb73d;color:var(--ink)}
 
 /* footer */
 footer{border-top:1px solid var(--ink);padding-block:clamp(30px,4vw,56px) 34px}
@@ -132,7 +128,6 @@ td{white-space:nowrap;font-weight:500}
  .hero .name{white-space:normal;font-size:23.6cqw;line-height:.86}
  .tag{min-height:4.3em}
  summary{grid-template-columns:minmax(0,1fr) 16px;gap:2px 16px}summary b{grid-row:1;grid-column:1}summary .label{grid-row:2;grid-column:1}summary::after{grid-row:1;grid-column:2;width:15px;height:15px}
- form{grid-template-columns:minmax(0,1fr)}
  .post .panel{aspect-ratio:16/10}
  table{font-size:14px}th,td{padding-right:9px}td{white-space:normal}
  #mark{width:190px}.hero{padding-bottom:150px}

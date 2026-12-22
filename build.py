@@ -6,7 +6,7 @@ import base64,re,shutil
 from pathlib import Path
 from content import *
 R=Path(__file__).parent
-FORM_ENDPOINT=''   # paste the form service address here before going live
+EMAIL='ashkan@ashkan.us'   # where the contact button writes to
 css=(R/'style.css').read_text();js=(R/'site.js').read_text();router=(R/'router.js').read_text()
 def logo(n):   # the AG logo, redrawn as a vector from the picture on the current site
     return f'<svg viewBox="84 94 425 404" aria-hidden="true"><defs><linearGradient id="ag{n}" gradientUnits="userSpaceOnUse" x1="244.5" y1="106.4" x2="357.6" y2="520.5"><stop stop-color="#feba3f"/><stop offset=".2" stop-color="#fd9c3f"/><stop offset=".4" stop-color="#fe7a3f"/><stop offset=".6" stop-color="#f25633"/><stop offset=".8" stop-color="#e53229"/><stop offset="1" stop-color="#d60f1c"/></linearGradient></defs><path fill="url(#ag{n})" fill-rule="evenodd" d="{AG}"/></svg>'
@@ -39,11 +39,10 @@ def project(p,preview):
     return f'<details name="projects"><summary><b>{p["name"]}</b><span class="label">{p["kind"]}</span></summary><div class="open">{panel}<div><p>{p["text"]}</p><div class="links">{links}</div></div></div></details>'
 rows=lambda:''.join(f'<a class="row" href="[[{p["id"]}]]"><span class="label">{p["date"]}</span><h3>{p["title"]}</h3><p>{p["deck"]}</p></a>' for p in POSTS)
 def contact(preview,h1=False,n=''):
-    off='This is a preview, so nothing was sent.' if preview else 'This form is not connected yet, so nothing was sent.'
     head='' if h1 else '<h2 class="label">Contact</h2>'
     q='<p class="ask">Questions or comments?</p>'
     return f'''<div class="contact"><div>{head}{q}<p>Send me a message or ask me a question. I will do my best to get back to you soon!</p><p class="label">Santa Monica, California</p></div>
-<div><form data-endpoint="{FORM_ENDPOINT}" data-off="{off}"><label for="name{n}">Name<input id="name{n}" name="name" autocomplete="name"></label><label for="email{n}">Email<input id="email{n}" name="email" type="email" autocomplete="email" required></label><label class="full" for="message{n}">Message<textarea id="message{n}" name="message" required></textarea></label><input class="hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="full"><button class="go">Send message</button></div></form><p id="sent" role="status"></p></div></div>'''
+<div class="write"><a class="address" href="mailto:{EMAIL}">{EMAIL}</a><a class="button" href="mailto:{EMAIL}">Email me</a></div></div>'''
 
 def pages(preview):
     out={}
@@ -107,7 +106,7 @@ h=re.sub(r'\{\{img:(.+?)\}\}',lambda m:'data:image/jpeg;base64,'+base64.b64encod
 hot=(R/'hot.html').read_text() if (R/'hot.html').exists() else ''
 (V/'index.html').write_text(f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ashkan Goshtasb website preview</title>
-<meta name="claude:search" content="Preview of a personal website: a very large name, a list of projects that open in place, blog posts, an about page and a contact form. Pale ground, near-black type and a line-drawn monogram logo that follows the pointer. Also called a portfolio or homepage redesign.">
+<meta name="claude:search" content="Preview of a personal website: a very large name, a list of projects that open in place, blog posts, an about page and an email button. Pale ground, near-black type and a line-drawn monogram logo that follows the pointer. Also called a portfolio or homepage redesign.">
 {FONT}<style>{css.replace('#sent','.sent')}[hidden]{{display:none!important}}</style></head>
 <body>{h}<script>{router}</script><script>{js.replace("#sent",".sent")}</script>{hot}</body></html>''')
 print({p.relative_to(R).as_posix():p.stat().st_size for p in [*S.rglob('*.html'),V/'index.html']})

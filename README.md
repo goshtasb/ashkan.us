@@ -8,4 +8,4 @@ My personal site: plain static pages, no framework.
 
 To change something, edit the text or design, then run `python3 build.py`. Nothing needs installing.
 
-The contact form stays off until a form service address is set as `FORM_ENDPOINT` in `build.py`.
+The contact button writes to the address set as `EMAIL` in `build.py`.

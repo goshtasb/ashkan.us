@@ -61,9 +61,11 @@ def pages(preview):
     out['blog']=f'<section class="page"><h1>Blog</h1><div style="margin-bottom:clamp(60px,8vw,120px)">{rows()}</div></section>'
     out['contact-me']=f'<section class="page" style="padding-bottom:clamp(60px,8vw,120px)"><h1>Contact Me</h1>{contact(preview,True,"2")}</section>'
     for k,p in enumerate(POSTS):
-        n=POSTS[(k+1)%len(POSTS)];name=next(q['name'] for q in PROJECTS if q['id']==p['id'])
-        out[p['id']]=f'''<article class="page post"><p class="label crumb"><a href="[[blog]]">Blog</a> / {name}</p><h1>{p["title"]}</h1><div class="panel">{art(p["id"])}</div>
-<div class="top"><span class="label">{"<br>".join(p["by"].split(" · "))}</span><p>{p["deck"]}</p></div>{''.join(f'<section class="split"><h2>{h}</h2><div class="body">{b}</div></section>' for h,b in p["body"])}</article>
+        n=POSTS[(k+1)%len(POSTS)];name=next((q['name'] for q in PROJECTS if q['id']==p['id']), p.get('name') or p['id'])
+        pic=f'<div class="panel">{art(p["id"])}</div>' if p['id'] in ART or (R/'img'/f'{p["id"]}.jpg').exists() else ''
+        sections=''.join((f'<section class="split"><h2>{h}</h2><div class="body">{b}</div></section>' if h else f'<section class="split"><span></span><div class="body">{b}</div></section>') for h,b in p['body'])
+        out[p['id']]=f'''<article class="page post"><p class="label crumb"><a href="[[blog]]">Blog</a> / {name}</p><h1>{p["title"]}</h1>{pic}
+<div class="top"><span class="label">{"<br>".join(p["by"].split(" · "))}</span><p>{p["deck"]}</p></div>{sections}</article>
 <a class="next" href="[[{n["id"]}]]"><span class="label">Read next</span><strong>{n["title"]}</strong></a>'''
     return out
 def chrome(main,here=None):

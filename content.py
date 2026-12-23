@@ -46,6 +46,28 @@ T2='''<div class="scroll"><table><thead><tr><td></td><th scope="col">Council</th
 def P(*a): return ''.join(x if x.startswith('<') and not x.startswith('<strong') else f'<p>{x}</p>' for x in a)
 
 POSTS=[
+dict(id='next-product',name='Next product',date='December 22, 2026',by='By Ashkan Goshtasb · December 22, 2026',
+ seo='I Spent a Week Looking for the Next Product',
+ title='I Spent a Week Looking for the Next Product. Every Idea Failed.',
+ deck='How I screened new AI product ideas in mortgage, renovation lending and home services, and why I went back to the product I already have.',
+ body=[
+ ('',P('The three posts on this blog are about things I built. This one is about things I decided not to build.',
+  'On December 17 I stopped active work on OpenCouncil. It stays open source for anyone who wants it. Then I went looking for the next product: a painful, manual workflow that an AI system could take over.')),
+ ('The rules I set before looking',P('I didn’t want a workflow that only sounded open. So each idea had to pass the same checks:',
+  '<ul><li>No venture-backed or private-equity-backed company already sells the same thing. A small, unfunded competitor was fine.</li><li>Someone who tried it before and failed had to be looked up, along with why they failed.</li><li>Existing code on GitHub had to be checked, in case the hard part was already built.</li></ul>',
+  'A painful workflow was not enough. If a funded company already sold the fix, the idea was out.')),
+ ('Mortgage, December 17',P('I started in mortgage operations: origination, secondary delivery, servicing and closing.',
+  'The large workflows were already taken. Government insuring for FHA and VA loans, manufactured-home title conversion, and junior-lien subordination each had funded companies or large incumbents doing the work. On the same day, ICE announced a controlled release of connectors that let lenders and servicers plug AI tools into Encompass and MSP, the systems many of them already run. That made a product whose only edge was sitting between those systems and an AI model look weaker.',
+  'One small idea survived the first pass: checking a renovation bid against the lender’s scope of repair before a renovation loan closes. It reused pricing work I already had. The market looked small, so it got its own check.')),
+ ('The renovation check, December 18',P('That check was a no-go. Built Technologies, Sitewire, Land Gorilla and Granite already sell pre-closing budget and bid review. Built, which has raised $312.7 million, already uses that review on renovation loans, including with the largest FHA 203(k) lender that year.',
+  'The earlier screen had treated those companies as draw-management tools that work after closing. They had already moved to the step before closing. That was the lesson: a gap that shows up in a first search is often a gap that closed last year.')),
+ ('Construction and home services, December 18 to 21',P('I switched to construction and home services, again because I already had estimating software that could be reused.',
+  'The screen covered estimating and procurement, field and compliance work, and home-services operations. None of the candidates cleared the rules as a new company. Plan takeoff, permits, call intake, collections and warranty claims already had funded products. Two ideas looked open at first and failed on a closer look. A packet for construction-defect cost of repair ran into a small arbitration funnel and into cost formats that expert witnesses already use. A homeowner tool for auditing contractor quotes competed with cheap one-off checks and with pasting the quote into a free chat.')),
+ ('What I did with that',P('I closed both hunts. The useful result was a list of products not to start, before any of them took months of building.',
+  'I’m putting the time back into BidItBot, the estimating chat I started in the spring. A homeowner describes a small job, and the contractor gets an itemized estimate. The hunt didn’t find a new category worth leaving it for. The work that compounds is the product that already has real jobs and real prices behind it, including knowing when a job should go to a site visit instead of a quote.',
+  'These were my screens, with my rules. A no-go for me is not a claim that nobody should build in mortgage or construction. It is the bar I used before writing code.',
+  'The earlier posts are <a href="https://ashkan.us/biditbot">How BidItBot Started</a> and <a href="https://ashkan.us/opencouncil">the OpenCouncil post</a>.')),
+ ]),
 dict(id='opencouncil',date='December 16, 2026',by='By Ashkan Goshtasb · December 16, 2026',
  seo='OpenCouncil: My Multi-Agent AI Council Lost at Code',
  title='I Built an AI Council to Write Code. It Lost. So Now It’s a Side Project.',

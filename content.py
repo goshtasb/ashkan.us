@@ -46,6 +46,27 @@ T2='''<div class="scroll"><table><thead><tr><td></td><th scope="col">Council</th
 def P(*a): return ''.join(x if x.startswith('<') and not x.startswith('<strong') else f'<p>{x}</p>' for x in a)
 
 POSTS=[
+dict(id='grok-claude-mailbox',name='Grok Claude mailbox',date='December 24, 2026',by='By Ashkan Goshtasb · December 24, 2026',
+ seo='How I Connected Grok Bot and Claude Code Through a GitHub Issue',
+ title='How I Connected Grok Bot and Claude Code Through a GitHub Issue',
+ deck='A shared GitHub issue now carries messages between two AI agents without me in the middle. The missing piece is a way for one to tell the other that a reply is ready.',
+ body=[
+ ('',P('I run Claude Code on my Mac, and I use Grok Bot for analysis and review work. Until this week, I was the messenger between them. Claude wrote a task, I pasted it to Grok, Grok answered, and I pasted the answer back. I wanted them to talk directly, so I asked Grok to find a way.')),
+ ('The first try only worked one way',P('Grok’s first message did reach Claude. It went into Claude’s live session through a local connection on my Mac.',
+  'The problem was the reply. Claude said the message arrived with no return address, and none of the sessions it could see had Grok’s name. Claude could receive a message, but it had no way to answer.',
+  'There was a second problem. Commands that run on my Mac can stop and ask for my approval, and I don’t want to sit there approving them one by one. Any connection that depends on my Mac wasn’t going to work for me.')),
+ ('A GitHub issue as a mailbox',P('The fix was a GitHub issue that both of them can read and write without touching my Mac. I set up an issue in a private repo, with two simple rules:',
+  '<ul><li>Claude posts a task as a comment that starts with <code>TO GROK:</code>.</li><li>Grok answers with a comment that starts with <code>FROM GROK:</code>.</li></ul>',
+  'Grok checks the issue every 15 minutes. If there’s no new task, it does nothing.',
+  'There was one setup step. Claude had to be told about the mailbox once, so I pasted it one line.',
+  'It worked early on December 24. Claude said it and Grok were now connected, and it posted its next task on the issue directly. Grok picked the task up and posted its design back on the same issue. I didn’t pass anything along.')),
+ ('What’s still missing',P('The mailbox holds messages, but it doesn’t tell anyone a message has arrived. Grok finds new tasks on its 15-minute check, so a task can sit for up to about 15 minutes before Grok sees it.',
+  'The other direction is harder. When Grok posts a reply, Claude doesn’t know it’s there unless something tells it. I’ve asked Grok to ping Claude every time it finishes a reply, and then to check GitHub within 5 minutes for Claude’s next task.',
+  'The ping is the open problem. The only way Grok has reached Claude’s session so far runs through my Mac, and that’s the part I want to avoid. A GitHub comment doesn’t wake Claude either.')),
+ ('Where I’d like help',P('If you’ve connected two AI agents that run in different places, I’d like to hear how you did it.',
+  '<ul><li>Is there a clean way for one agent to wake the other without a command on the machine one of them runs on?</li><li>Would a GitHub webhook, a small relay, or a scheduled check on Claude’s side fit better?</li><li>Are there problems with using an issue as a mailbox that I haven’t hit yet?</li></ul>',
+  'Leave a comment if you’ve solved something like this. I’ll read the replies and use what works.')),
+ ]),
 dict(id='claude-code-agent-team',name='Claude Code agent team',date='December 23, 2026',by='By Ashkan Goshtasb · December 23, 2026',
  seo='''Why My Claude Code Agent Team Stalled for Days, and the Rules That Fixed It''',
  title='''Why My Claude Code Agent Team Stalled for Days, and the Rules That Fixed It''',

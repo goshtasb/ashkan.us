@@ -46,6 +46,25 @@ T2='''<div class="scroll"><table><thead><tr><td></td><th scope="col">Council</th
 def P(*a): return ''.join(x if x.startswith('<') and not x.startswith('<strong') else f'<p>{x}</p>' for x in a)
 
 POSTS=[
+dict(id='model-agnostic-learning',name='Model-agnostic learning',date='December 29, 2026',by='By Ashkan Goshtasb · December 29, 2026',
+ seo='The Learning Should Survive a Model Swap',
+ title='The Learning Should Survive a Model Swap',
+ deck='My estimating app runs a standard DeepSeek model. I’m learning from real mistakes in chats before I consider fine-tuning.',
+ body=[
+ ('',P('My estimating app runs standard DeepSeek through DeepInfra. I’ve added my own instructions and checks around it. I haven’t fine-tuned anything, and I’m not using LoRA.',
+  'I want my app to learn from its mistakes. So I’ve started a learning loop that doesn’t depend on a particular model.')),
+ ('Every mistake becomes a permanent test',P('The loop starts with real mistakes in chats. When I find one, I turn it into a permanent test, and then I fix it.',
+  'The test stays after the fix, as a record of what went wrong. Fixing the app this way doesn’t require training a model.',
+  'So far, I’ve run the whole loop by hand. I haven’t built a nightly run yet, and I haven’t built auto-fix either.')),
+ ('LoRA ties the learning to one model',P('LoRA locks the learning into one model version. I want what I learn to survive a model swap. The tests I’m writing don’t change the model, so I can keep them if I switch to a different one.')),
+ ('Hosting and privacy still need answers',P('There are two more reasons I’m holding off. The first is hosting. Hosting a fine-tuned DeepSeek isn’t confirmed, so for now I’m sticking with standard DeepSeek through DeepInfra.',
+  'The second is customer privacy. Customer chats need privacy and consent updates before any training. Until then, the mistakes I find in those chats go into tests and fixes, not into training a model.')),
+ ('My code could be at fault, too',P('Before I even consider LoRA, two conditions have to be met. The mistakes have to be the model’s fault, not my code’s. And I need 200+ checked examples.',
+  'The model doesn’t work alone here. My estimating app also runs on my own instructions and checks. If my code caused a mistake, I need to fix my code. Training the model wouldn’t address that cause.',
+  'Right now I have 3 labelled examples. That’s well short of the 200+ I’ve set as my gate. Having enough examples won’t settle it by itself. The mistakes still have to be the model’s fault before I’ll consider LoRA.')),
+ ('I’m leaving LoRA for later',P('As of December 29, 2026, I’m still using standard DeepSeek through DeepInfra. I’ll keep turning the mistakes I find into permanent tests and fixing them. Getting those tests written by hand is enough for now.',
+  'I’ll consider LoRA when the mistakes are the model’s fault and I have 200+ checked examples. Until then, what I learn from those mistakes stays in my tests and fixes, where it isn’t tied to one model version.')),
+ ]),
 dict(id='grok-claude-mailbox',name='Grok Claude mailbox',date='December 24, 2026',by='By Ashkan Goshtasb · December 24, 2026',
  seo='How I Connected Grok Bot and Claude Code Through a GitHub Issue',
  title='How I Connected Grok Bot and Claude Code Through a GitHub Issue',

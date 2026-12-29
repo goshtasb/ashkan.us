@@ -80,7 +80,7 @@ ICON="data:image/svg+xml,"+logo("c").replace('<svg ','<svg xmlns=%22http://www.w
 S=R/'docs';shutil.rmtree(S,ignore_errors=True);(S/'assets').mkdir(parents=True)
 for f in (R/'img').glob('*.jpg'): shutil.copy(f,S/'assets')
 (S/'assets/style.css').write_text(css);(S/'assets/site.js').write_text(js)
-desc={'home':'Ashkan Goshtasb: entrepreneur, technologist, digital product consultant and self-designated adult in charge.','about':'Building software, playing tennis, and going down the AI and robotics rabbit hole.','blog':'How OpenCouncil, BidItBot and ANIE started.','contact-me':'Send Ashkan Goshtasb a message.'}|{p['id']:p['deck'] for p in POSTS}
+desc={'home':'Ashkan Goshtasb: entrepreneur, technologist, digital product consultant and self-designated adult in charge.','about':'Building software, playing tennis, and going down the AI and robotics rabbit hole.','blog':'Notes from Ashkan Goshtasb on building software and AI tools.','contact-me':'Send Ashkan Goshtasb a message.'}|{p['id']:p['deck'] for p in POSTS}
 SEO|={p['id']:p['seo'] for p in POSTS}
 for k,main in pages(False).items():
     up='' if k=='home' else '../'

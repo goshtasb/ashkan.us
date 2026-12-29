@@ -4,6 +4,9 @@ LINKEDIN='https://www.linkedin.com/in/ashkangoshtasb/'
 X='https://www.x.com/Ashkon'
 
 PROJECTS=[
+ dict(id='orbo',name='Orbo',kind='App / Kid-safe · Could use help',
+  text='Hand your phone to your kid without worrying. Orbo is a kid-safe phone app built around a shared safety brain. The Android app is v1. iOS comes later. The shared brain is Kotlin Multiplatform, and that work is next. There is an opt-in Claude relay, and a Python lab with a reference brain, an eval set, and model benchmarks. Proprietary. This project could use help from people interested in helping out on it.',
+  links=[('View on GitHub',GH+'orbo')]),
  dict(id='opencouncil',name='OpenCouncil',kind='Open source / AI research',
   text='Hand it an idea. Claude, Gemini and Grok each search the web on their own for who is doing it now and who tried it and failed. Then one of them merges the briefs into a verdict. Open source (MIT).',
   story=True,links=[('View on GitHub',GH+'OpenCouncil')]),

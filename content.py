@@ -11,7 +11,7 @@ PROJECTS=[
   text='An automated Solana trading platform built around non-custodial on-chain vaults. Users deposit funds into their own Solana vault and delegate trade execution without giving up custody of their assets. A quantitative signal engine analyzes on-chain market data and routes trades through Jupiter, with circuit breakers and an immutable audit trail for every action.',
   links=[('Visit website','https://xorj.com/')]),
  dict(id='ufyr',name='UFYR',kind='Product / Property underwriting',
-  text='Underwriting Framework for Yield & Risk: a real estate development feasibility platform for investors and developers. It combines property listings, zoning envelopes, and construction cost modeling to score redevelopment potential before you visit a site. It flags regulatory blockers, models finish tiers and expansion scenarios, and exports investment memos.',
+  text='Underwriting Framework for Yield &amp; Risk: a real estate development feasibility platform for investors and developers. It combines property listings, zoning envelopes, and construction cost modeling to score redevelopment potential before you visit a site. It flags regulatory blockers, models finish tiers and expansion scenarios, and exports investment memos.',
   links=[('Visit website','https://ufyr-dgzi.vercel.app/')]),
  dict(id='opencouncil',name='OpenCouncil',kind='Open source / AI research',
   text='Hand it an idea. Claude, Gemini and Grok each search the web on their own for who is doing it now and who tried it and failed. Then one of them merges the briefs into a verdict. Open source (MIT).',

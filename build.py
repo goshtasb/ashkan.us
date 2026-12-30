@@ -39,7 +39,7 @@ def project(p,preview):
     elif p.get('story'):
         panel=f'<a class="panel" href="[[{i}]]" aria-label="Read the story of {p["name"]}">{art(i)}</a>'
     else:
-        t,u=p['links'][0];panel=f'<a class="panel" href="{u}" aria-label="{p["name"]} on GitHub">{art(i)}</a>'
+        t,u=p['links'][0];panel=f'<a class="panel" href="{u}" aria-label="{p["name"]+" on GitHub" if "github.com" in u else "Visit "+p["name"]}">{art(i)}</a>'
     for t,u in p.get('links',[]): links+=f'<a class="plain" href="{u}">{t}</a>'
     return f'<details name="projects"><summary><b>{p["name"]}</b><span class="label">{p["kind"]}</span></summary><div class="open">{panel}<div><p>{p["text"]}</p><div class="links">{links}</div></div></div></details>'
 rows=lambda:''.join(f'<a class="row" href="[[{p["id"]}]]"><span class="label">{p["date"]}</span><h3>{p["title"]}</h3><p>{p["deck"]}</p></a>' for p in POSTS)

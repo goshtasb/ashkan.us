@@ -52,7 +52,7 @@ def contact(preview,h1=False,n=''):
 def pages(preview):
     out={}
     out['home']=f'''<section class="hero"><p class="lead">taking full credit,</p><h1 class="name">Ashkan Goshtasb</h1>
-<div class="cols"><p class="tag">Entrepreneur, technologist, digital product consultant &amp; self&#8209;designated <mark>adult in charge</mark>.</p>
+<div class="cols"><p class="tag">Entrepreneur, technologist, angel investor, digital product consultant &amp; self&#8209;designated <mark>adult in charge</mark>.</p>
 <div class="intro"><p>I enjoy finding solutions to everyday problems, and I like building software, mostly to cure my own headaches. If it happens to cure yours too, you’re welcome.</p><a class="go" href="[[#projects]]">See what I’ve built</a></div>
 <span class="side">Deep down the AI and robotics rabbit hole.</span></div></section>
 <section class="band" id="projects"><div class="bandhead"><h2 class="big">Cures for my own headaches</h2><span class="label">Pick one to look inside</span></div>{''.join(project(p,preview) for p in PROJECTS)}<div class="foot2 label"><span>If they happen to cure yours too,</span><span>you’re welcome.</span></div></section>
@@ -83,7 +83,7 @@ ICON="data:image/svg+xml,"+logo("c").replace('<svg ','<svg xmlns=%22http://www.w
 S=R/'docs';shutil.rmtree(S,ignore_errors=True);(S/'assets').mkdir(parents=True)
 for f in [*(R/'img').glob('*.jpg'),*(R/'img').glob('*.png')]: shutil.copy(f,S/'assets')
 (S/'assets/style.css').write_text(css);(S/'assets/site.js').write_text(js)
-desc={'home':'Ashkan Goshtasb: entrepreneur, technologist, digital product consultant and self-designated adult in charge.','about':'Building software, playing tennis, and going down the AI and robotics rabbit hole.','blog':'Notes from Ashkan Goshtasb on building software and AI tools.','contact-me':'Send Ashkan Goshtasb a message.'}|{p['id']:p['deck'] for p in POSTS}
+desc={'home':'Ashkan Goshtasb: entrepreneur, technologist, angel investor, digital product consultant and self-designated adult in charge.','about':'Building software, playing tennis, and going down the AI and robotics rabbit hole.','blog':'Notes from Ashkan Goshtasb on building software and AI tools.','contact-me':'Send Ashkan Goshtasb a message.'}|{p['id']:p['deck'] for p in POSTS}
 SEO|={p['id']:p['seo'] for p in POSTS}
 for k,main in pages(False).items():
     up='' if k=='home' else '../'

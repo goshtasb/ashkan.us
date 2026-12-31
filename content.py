@@ -55,6 +55,26 @@ T2='''<div class="scroll"><table><thead><tr><td></td><th scope="col">Council</th
 def P(*a): return ''.join(x if x.startswith('<') and not x.startswith('<strong') else f'<p>{x}</p>' for x in a)
 
 POSTS=[
+dict(id='claude-harness-rules',name='Claude harness rules',date='December 30, 2026',by='By Ashkan Goshtasb · December 30, 2026',
+ seo='Every Test Passed, and My Agent Could Still Approve Itself',
+ title='Every Test Passed, and My Agent Could Still Approve Itself',
+ deck='My guardrails for coding agents passed all their tests. Then I had an AI agent look for the holes.',
+ body=[
+ ('',P('Every test in my Claude Code guardrails passed. The agent they were guarding could still approve its own merges into production.',
+  'Those guardrails are <a href="https://github.com/goshtasb/claude-harness-rules">claude-harness-rules</a>, my open-source rule set that other Claude Code projects can install. Small scripts called hooks enforce the rules a machine can check.',
+  'On December 30, 2026, I had an AI agent audit the repo. All 22 hook tests and all 11 structure tests passed. The audit still found holes. I fixed the top three that same day.')),
+ ('The agent could approve itself',P('My guard accepted a token as approval. It was a fixed prefix plus that day’s date. If it appeared anywhere in the command, even in a comment, the merge went through.',
+  'The agent writes the command, so it could type the token itself. Worse, the message that blocked the command printed that day’s token for it.',
+  'I removed the token. Now the guard tells Claude Code to ask the person before a merge into the production branch or a release push. It does the same when a command names a production database or server and looks like it could change data, for example with <code>delete</code>. If permission prompts are switched off, the guard blocks the command instead.')),
+ ('A missing tool switched the guard off',P('The guard uses <code>jq</code>, a command-line tool, to read each command. Without <code>jq</code>, it couldn’t read anything and let the command run, including a push to <code>main</code>.',
+  'Now a missing <code>jq</code> or <code>perl</code> blocks every command the guard checks. If the guard itself fails, my settings tell Claude Code to block too.')),
+ ('Quotation marks beat the push check',P('The guard looked for the branch name in the command text. It stopped <code>git push origin main</code>. Put quotes around <code>main</code> and the same push went through.',
+  'I added a <code>pre-push</code> hook inside git that checks which branch the push will actually change. Spelling doesn’t matter there.',
+  'The follow-up audit found another way in. A push could skip that hook with <code>--no-verify</code> or by pointing git at a different hooks folder. I blocked both. My first attempt went too far and blocked a commit whose message only mentioned the flag, so I narrowed it.')),
+ ('Local checks have limits',P('An agent can still turn off git hooks by editing git’s settings file, and the guard misses production changes that don’t name the production system. My limit on the shell commands read-only agents can run is opt-in, and the rules that deny access to secrets files don’t stop a script from reading them.',
+  'I tested this on copies of the repo, not in a live Claude Code session, and I haven’t measured whether the rules improve results.')),
+ ('Check what happens, not what’s typed',P('If an agent can write its own proof of approval or reword a command to slip past, your guardrail is only checking words. Check the outcome instead: the branch a push will change, and a yes from a person. For your production branch, require review on your git host, where nothing running locally can skip it.')),
+ ]),
 dict(id='model-agnostic-learning',name='Model-agnostic learning',date='December 29, 2026',by='By Ashkan Goshtasb · December 29, 2026',
  seo='The Learning Should Survive a Model Swap',
  title='The Learning Should Survive a Model Swap',

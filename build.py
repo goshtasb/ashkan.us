@@ -76,7 +76,7 @@ def chrome(main,here=None):
     return f'''<a class="skip" href="#main">Skip to content</a><div id="mark">{logo("a")}</div><div class="wrap"><header><a class="brand" href="[[home]]"><span class="dot">{logo("b")}</span>Ashkan Goshtasb</a><button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
 <nav class="main" id="nav" aria-label="Main"><a href="[[#projects]]">Projects</a><a href="[[blog]]"{cur("blog")}>Blog</a><a href="[[about]]"{cur("about")}>About Me</a><a href="[[contact-me]]"{cur("contact-me")}>Contact</a></nav></header>
 <main id="main">{main}</main>
-<footer><a class="name" href="[[home]]">Ashkan Goshtasb</a><div class="fine label"><span>I’m always looking for an excuse to play.</span><span><a href="{LINKEDIN}">LinkedIn</a><a href="{X}">X</a></span><span>© 2026 Ashkan Goshtasb</span></div></footer></div>'''
+<footer><a class="name" href="[[home]]">Ashkan Goshtasb</a><div class="fine label"><span>I’m always looking for an excuse to play.</span><span><a href="{LINKEDIN}">LinkedIn</a><a href="{X}">X</a></span><span>© 2027 Ashkan Goshtasb</span></div></footer></div>'''
 ICON="data:image/svg+xml,"+logo("c").replace('<svg ','<svg xmlns=%22http://www.w3.org/2000/svg%22 ').replace('"','%22').replace('#','%23').replace('<','%3C').replace('>','%3E')
 
 # --- plain pages
